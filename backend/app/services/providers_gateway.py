@@ -625,7 +625,8 @@ def _classify_pixels_pil(photo_bytes: bytes) -> dict[str, Any]:
         (top_bucket_pct >= 0.42 and low_sat_pct >= 0.60 and green_total < 0.08)
         or (top3_bucket_pct >= 0.68 and sharp_edge_pct >= 0.025 and green_total < 0.08)
     )
-    has_foliage_signal = green_total >= 0.06 and not (top_bucket_pct >= 0.72 and local_texture < 0.03)
+    is_solid_color_swatch = top_bucket_pct >= 0.96 and local_texture < 0.005
+    has_foliage_signal = green_total >= 0.06 and not is_solid_color_swatch
     has_severe_dried_crop_signal = (
         (brown_pct + yellow_pct >= 0.26)
         and local_texture >= 0.045
