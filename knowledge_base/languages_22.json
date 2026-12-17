@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "note": "All 22 Scheduled Indian Languages (8th Schedule) + English. Offline STT/TTS availability reflects realistic mobile on-device acoustic/language model support; unsupported offline speech languages gracefully fall back to online STT/TTS or icon+touch flows.",
+  "languages": [
+    {"code": "en", "name": "English", "native_name": "English", "script": "Latin", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 14.2, "local_units": ["acre", "hectare", "kg", "quintal", "tonne"]},
+    {"code": "hi", "name": "Hindi", "native_name": "हिन्दी", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 18.5, "local_units": ["बीघा (Bigha)", "एकड़ (Acre)", "क्विंटल (Quintal)", "किलो (Kg)"]},
+    {"code": "te", "name": "Telugu", "native_name": "తెలుగు", "script": "Telugu", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 17.8, "local_units": ["ఎకరం (Ekaram)", "కుంట (Gunta)", "బస్తా (Basta/75kg)", "క్వింటాలు"]},
+    {"code": "ta", "name": "Tamil", "native_name": "தமிழ்", "script": "Tamil", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 17.4, "local_units": ["ஏக்கர் (Acre)", "சென்ட் (Cent)", "குவிண்டால் (Quintal)"]},
+    {"code": "kn", "name": "Kannada", "native_name": "ಕನ್ನಡ", "script": "Kannada", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 17.1, "local_units": ["ಎಕರೆ (Acre)", "ಗುಂಟೆ (Gunta)", "ಕ್ವಿಂಟಾಲ್ (Quintal)"]},
+    {"code": "ml", "name": "Malayalam", "native_name": "മലയാളം", "script": "Malayalam", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 16.9, "local_units": ["ഏക്കർ (Acre)", "സെന്റ് (Cent)", "കിലോ (Kg)"]},
+    {"code": "mr", "name": "Marathi", "native_name": "मराठी", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 16.5, "local_units": ["एकर (Acre)", "गुंठा (Guntha)", "क्विंटल (Quintal)"]},
+    {"code": "bn", "name": "Bengali", "native_name": "বাংলা", "script": "Bengali", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 17.6, "local_units": ["বিঘা (Bigha)", "কাঠা (Katha)", "মণ (Maund)", "क्विंटाल"]},
+    {"code": "gu", "name": "Gujarati", "native_name": "ગુજરાતી", "script": "Gujarati", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 16.2, "local_units": ["વીઘું (Vighu)", "એકર (Acre)", "મણ (Maund/20kg)"]},
+    {"code": "pa", "name": "Punjabi", "native_name": "ਪੰਜਾਬੀ", "script": "Gurmukhi", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 15.8, "local_units": ["ਕਿੱਲਾ (Killa/Acre)", "ਕਨਾਲ (Kanal)", "ਮਰਲਾ (Marla)", "ਕੁਇੰਟਲ"]},
+    {"code": "or", "name": "Odia", "native_name": "ଓଡ଼ିଆ", "script": "Odia", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": true, "pack_size_mb": 12.0, "local_units": ["ଏକର (Acre)", "ଗୁଣ୍ଠ (Guntha)", "କ୍ୱିଣ୍ଟାଲ୍"]},
+    {"code": "as", "name": "Assamese", "native_name": "অসমীয়া", "script": "Bengali-Assamese", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": true, "pack_size_mb": 11.4, "local_units": ["বিঘা (Bigha)", "কঠা (Katha)", "লেচা (Lecha)"]},
+    {"code": "ur", "name": "Urdu", "native_name": "اردو", "script": "Perso-Arabic", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 15.3, "local_units": ["ایکڑ (Acre)", "بیگھہ (Bigha)", "کوئنٹل"]},
+    {"code": "sa", "name": "Sanskrit", "native_name": "संस्कृतम्", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 6.2, "local_units": ["एकड़", "हेक्टेयर", "किलोग्राम"]},
+    {"code": "ks", "name": "Kashmiri", "native_name": "कॉशुर / کٲشُر", "script": "Perso-Arabic/Devanagari", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 5.8, "local_units": ["Kanal", "Marla", "Quintal"]},
+    {"code": "kok", "name": "Konkani", "native_name": "कोंकणी", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 6.1, "local_units": ["Acre", "Guntha", "Quintal"]},
+    {"code": "mni", "name": "Manipuri", "native_name": "মৈতৈলোন্", "script": "Meitei Mayek/Bengali", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 5.5, "local_units": ["Sangam", "Pari", "Kg"]},
+    {"code": "ne", "name": "Nepali", "native_name": "नेपाली", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": true, "offline_tts_supported": true, "pack_size_mb": 13.4, "local_units": ["रोपनी (Ropani)", "आना (Aana)", "बिघा (Bigha)"]},
+    {"code": "brx", "name": "Bodo", "native_name": "बड़ो", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 5.1, "local_units": ["Bigha", "Katha", "Quintal"]},
+    {"code": "doi", "name": "Dogri", "native_name": "डोगरी", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 5.2, "local_units": ["Kanal", "Marla", "Quintal"]},
+    {"code": "sat", "name": "Santali", "native_name": "ᱥᱟᱱᱛᱟᱲᱤ", "script": "Ol Chiki", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 4.9, "local_units": ["Bigha", "Acre", "Kg"]},
+    {"code": "mai", "name": "Maithili", "native_name": "मैथिली", "script": "Devanagari", "offline_pack_available": true, "offline_stt_supported": false, "offline_tts_supported": false, "pack_size_mb": 5.6, "local_units": ["Bigha", "Katha", "Dhur", "Quintal"]}
+  ],
+  "regional_agricultural_glossary": {
+    "paddy": {"hi": "धान", "te": "వరి", "ta": "நெல்", "kn": "ಭತ್ತ", "mr": "भात", "bn": "ধান", "pa": "ਝੋਨਾ"},
+    "sugarcane": {"hi": "गन्ना", "te": "చెరకు", "ta": "கரும்பு", "kn": "ಕಬ್ಬು", "mr": "ऊस", "bn": "আখ", "pa": "ਗੰਨਾ"},
+    "cotton": {"hi": "कपास", "te": "పత్తి", "ta": "பருத்தி", "kn": "ಹತ್ತಿ", "mr": "कापूस", "bn": "তুলা", "pa": "ਨਰਮਾ"},
+    "mandi_price": {"hi": "मंडी भाव", "te": "మార్కెట్ ధర", "ta": "சந்தை விலை", "kn": "ಮಾರುಕಟ್ಟೆ ಬೆಲೆ", "mr": "बाजार भाव"},
+    "standing_crop_contract": {"hi": "खड़ी फसल अनुबंध", "te": "నిలబడిన పంట ఒప్పందం", "ta": "நிற்கும் பயிர் ஒப்பந்தம்", "mr": "उभ्या पिकाचा करार"}
+  }
+}

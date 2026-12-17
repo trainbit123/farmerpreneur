@@ -1,0 +1,50 @@
+{
+  "pack_version": "1.0.0",
+  "source": "DGFT, APEDA, FSSAI, SFAC & Ministry of Cooperation (India)",
+  "last_verified": "2026-10-01",
+  "fpo_vs_informal_group": {
+    "critical_rule": "Informal Village Farmer Groups MUST NEVER be represented as legally registered FPOs or Producer Companies.",
+    "informal_group": {
+      "legal_status": "Unregistered mutual-help / Joint Liability / village aggregation group",
+      "permitted_activities": ["Shared transport coordination", "Pooled produce listing with transparent split", "Group crop planning", "Collective local input buying"],
+      "limitations": ["Cannot issue GST tax invoices as a corporate entity", "Not eligible for SFAC FPO Equity Grant without formal registration"]
+    },
+    "registered_fpo": {
+      "legal_status": "Registered under Companies Act 2013 (Producer Company) or State Cooperative Societies Act",
+      "required_identifiers": ["CIN / Cooperative Registration Number", "PAN & Bank Account in FPO name", "Board of Directors & CEO"],
+      "capabilities": ["Bulk institutional B2B contracts", "SFAC/NABARD Equity Grant & Credit Guarantee", "APEDA/DGFT export registration", "Custom Hiring Centre (80% SMAM subsidy)"]
+    }
+  },
+  "export_readiness_checklist": [
+    {
+      "step": 1,
+      "institution": "DGFT (Directorate General of Foreign Trade)",
+      "requirement": "Import Export Code (IEC)",
+      "details": "Mandatory 10-digit code obtained online at dgft.gov.in using FPO/Business PAN and bank certificate. Listing a product on FARPRENEUR does NOT authorize international export without valid IEC & statutory clearances."
+    },
+    {
+      "step": 2,
+      "institution": "APEDA (Agricultural & Processed Food Products Export Development Authority)",
+      "requirement": "RCMC (Registration-Cum-Membership Certificate) & Traceability",
+      "details": "Required for scheduled agri-exports (rice, fruits, vegetables, pulses, organic products, jaggery). Hortinet/GrapeNet/Peanut.Net traceability for EU/US markets."
+    },
+    {
+      "step": 3,
+      "institution": "FSSAI & Plant Quarantine (PQIS)",
+      "requirement": "FSSAI Central Export License & Phytosanitary Certificate",
+      "details": "Mandatory food safety standards, Maximum Residue Limits (MRL) lab testing, moisture & aflatoxin compliance, and export consignment inspection by Plant Quarantine."
+    },
+    {
+      "step": 4,
+      "institution": "Indian Customs (ICEGATE) & Packaging",
+      "requirement": "Shipping Bill, HS Code, Packaging & Certificate of Origin",
+      "details": "Export-grade corrugated boxes/food-grade vacuum bags, palletization, fumigation/ISPM-15 wooden pallets, and Letter of Credit / ECGC buyer risk cover."
+    }
+  ],
+  "export_catalog_highlights": [
+    {"commodity": "Basmati & Non-Basmati Specialty Rice", "hs_code": "100630", "key_markets": ["UAE", "Saudi Arabia", "UK", "USA"], "critical_standard": "Tricyclazole/Buprofezin MRL compliance <0.01 ppm for EU/US"},
+    {"commodity": "Turmeric (Curcumin >3%)", "hs_code": "091030", "key_markets": ["USA", "Bangladesh", "UAE", "Germany"], "critical_standard": "Spices Board quality check, moisture <10%, Sudan dye free"},
+    {"commodity": "Fresh Mango (Alphonso/Banganapalli/Kesar)", "hs_code": "080450", "key_markets": ["UAE", "UK", "USA", "Japan"], "critical_standard": "APEDA packhouse, Vapour Heat Treatment (VHT) / Irradiation, zero calcium carbide"},
+    {"commodity": "HPS Groundnut & Sesame", "hs_code": "120242", "key_markets": ["Indonesia", "Vietnam", "EU"], "critical_standard": "Aflatoxin <4 ppb for EU; APEDA Peanut.Net certification"}
+  ]
+}

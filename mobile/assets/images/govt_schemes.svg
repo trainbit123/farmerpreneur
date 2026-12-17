@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Government farmer welfare schemes and crop insurance illustration">
+  <rect width="640" height="360" rx="24" fill="#fff8e1"/>
+  <rect x="0" y="0" width="640" height="24" fill="#ff9933"/>
+  <rect x="0" y="336" width="640" height="24" fill="#138808"/>
+  <g transform="translate(85,72)">
+    <rect x="0" y="45" width="210" height="145" rx="14" fill="#ffffff" stroke="#1b5e20" stroke-width="5"/>
+    <polygon points="-15,48 105,-12 225,48" fill="#1b5e20"/>
+    <rect x="28" y="80" width="28" height="80" fill="#c8e6c9"/>
+    <rect x="91" y="80" width="28" height="80" fill="#c8e6c9"/>
+    <rect x="154" y="80" width="28" height="80" fill="#c8e6c9"/>
+    <text x="105" y="142" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="800" fill="#1b5e20">GOVT DBT</text>
+  </g>
+  <g transform="translate(365,75)">
+    <path d="M95 10 L185 45 V115 C185 170 95 210 95 210 C95 210 5 170 5 115 V45 Z" fill="#e8f5e9" stroke="#2e7d32" stroke-width="6"/>
+    <text x="95" y="102" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="900" fill="#1b5e20">₹ KCC</text>
+    <text x="95" y="138" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#2e7d32">PM-KISAN &amp; PMFBY</text>
+  </g>
+</svg>

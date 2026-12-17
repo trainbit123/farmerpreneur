@@ -1,0 +1,15 @@
+{
+  "@@locale": "te",
+  "appTitle": "ఫార్‌ప్రెన్యూర్ (FARPRENEUR)",
+  "tagline": "ఒక రైతు. ఒక వ్యాపారం. బలమైన రైతు సంఘం.",
+  "navHome": "హోమ్",
+  "navMyFarm": "నా పొలం",
+  "navMarketplace": "మార్కెట్",
+  "navCommunity": "సంఘం",
+  "navAssistant": "సహాయకుడు",
+  "offlineModeBanner": "ఆఫ్‌లైన్ మోడ్ - సేవ్ చేసిన స్థానిక డేటా చూపబడుతోంది",
+  "standingCropTitle": "నిలబడిన పంట ఒప్పందాలు",
+  "doNotHarvestWarning": "నిర్ధారించిన కొనుగోలుదారు ఒప్పందం లేకుండా చెరకు లేదా త్వరగా పాడయ్యే పంటను కోయవద్దు.",
+  "selectLanguageTitle": "మీ భాషను ఎంచుకోండి",
+  "tapMicToSpeak": "మైక్ నొక్కి మాట్లాడండి"
+}

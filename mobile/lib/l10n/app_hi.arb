@@ -1,0 +1,15 @@
+{
+  "@@locale": "hi",
+  "appTitle": "फारप्रेन्योर (FARPRENEUR)",
+  "tagline": "एक किसान। एक व्यवसाय। सशक्त किसान समुदाय।",
+  "navHome": "होम",
+  "navMyFarm": "मेरा खेत",
+  "navMarketplace": "बाज़ार",
+  "navCommunity": "समुदाय",
+  "navAssistant": "सहायक",
+  "offlineModeBanner": "ऑफ़लाइन मोड - सहेजा गया स्थानीय डेटा दिख रहा है",
+  "standingCropTitle": "खड़ी फसल अनुबंध",
+  "doNotHarvestWarning": "पक्के खरीदार अनुबंध के बिना गन्ना या जल्दी खराब होने वाली फसल न काटें।",
+  "selectLanguageTitle": "अपनी भाषा चुनें",
+  "tapMicToSpeak": "माइक दबाएं और बोलें"
+}

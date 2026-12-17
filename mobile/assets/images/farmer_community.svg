@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Farmers forming cooperative communities and FPOs">
+  <rect width="640" height="360" rx="24" fill="#e8f5e9"/>
+  <rect x="0" y="255" width="640" height="105" fill="#43a047"/>
+  <circle cx="195" cy="140" r="38" fill="#8d5524"/>
+  <path d="M135 255 C135 198 255 198 255 255 Z" fill="#ff9800"/>
+  <circle cx="320" cy="122" r="42" fill="#a5693d"/>
+  <path d="M250 255 C250 185 390 185 390 255 Z" fill="#1b5e20"/>
+  <circle cx="445" cy="140" r="38" fill="#8d5524"/>
+  <path d="M385 255 C385 198 505 198 505 255 Z" fill="#0277bd"/>
+  <rect x="190" y="268" width="260" height="58" rx="14" fill="#ffffff"/>
+  <text x="320" y="303" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" fill="#1b5e20">FARMER COMMUNITIES &amp; FPO</text>
+</svg>

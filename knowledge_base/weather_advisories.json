@@ -1,0 +1,49 @@
+{
+  "pack_version": "1.0.0",
+  "source": "India Meteorological Department (IMD) Agro-Meteorological Advisory Rules",
+  "last_verified": "2026-10-01",
+  "advisory_rules": [
+    {
+      "condition": "rain_probability_pct >= 50 or rainfall_mm >= 10",
+      "alert_level": "warning",
+      "title": "Rain Expected",
+      "message": "Consider postponing pesticide spraying and fertilizer top-dressing; rainwater washes away inputs.",
+      "crop_action": "Delay harvesting of dry grains/pulses; keep tarpaulins ready for threshed produce."
+    },
+    {
+      "condition": "rainfall_mm >= 50",
+      "alert_level": "severe",
+      "title": "Heavy Rainfall Warning",
+      "message": "Check field drainage channels and bund outlets immediately to prevent waterlogging.",
+      "crop_action": "Open drainage trenches in cotton, soybean, pulses, and vegetables."
+    },
+    {
+      "condition": "wind_speed_kmph >= 18",
+      "alert_level": "caution",
+      "title": "Strong Winds Expected",
+      "message": "Avoid spraying pesticides during unsafe wind conditions to prevent chemical drift and uneven coverage.",
+      "crop_action": "Provide staking/propping support for tall banana, sugarcane, or tomato crops."
+    },
+    {
+      "condition": "temperature_max_c >= 40",
+      "alert_level": "severe",
+      "title": "Heatwave / High Temperature Alert",
+      "message": "Check crop water requirements; irrigate during early morning or late evening to minimize evaporation.",
+      "crop_action": "Apply straw/trash mulching in fruit orchards and vegetable beds."
+    }
+  ],
+  "seasonal_climate_guidance": [
+    {
+      "season": "Kharif (June - October)",
+      "guidance": "Wait for cumulative monsoon onset rainfall (50-75 mm) before dry sowing to avoid germination failure. Maintain Broad Bed Furrows in black soils for excess rain drainage."
+    },
+    {
+      "season": "Rabi (November - March)",
+      "guidance": "Conserve residual soil moisture with zero-tillage or mulching. Watch for terminal heat stress in wheat during March and schedule light protective irrigation."
+    },
+    {
+      "season": "Zaid / Summer (March - May)",
+      "guidance": "Prioritize short-duration pulses (moong/urad), sesame, or drip-irrigated vegetables. Schedule all field work before 10:30 AM."
+    }
+  ]
+}

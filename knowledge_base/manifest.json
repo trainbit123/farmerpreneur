@@ -1,0 +1,31 @@
+{
+  "pack_id": "farpreneur-india-core-v1",
+  "version": "1.0.0",
+  "published_at": "2026-12-17T00:00:00Z",
+  "categories_included": [
+    "1. Crop cultivation guides",
+    "2. Crop calendars",
+    "3. Soil information",
+    "4. Fertilizer reference information",
+    "5. Pest and disease identification guides",
+    "6. Verified pesticide safety references",
+    "7. Irrigation guidance",
+    "8. Harvesting methods",
+    "9. Storage methods",
+    "10. Post-harvest management",
+    "11. Government scheme information",
+    "12. Agricultural business guidance",
+    "13. Farmer group & FPO management guides",
+    "14. Basic weather and climate education",
+    "15. Agricultural terminology in regional languages (22 Scheduled Languages)"
+  ],
+  "files": [
+    {"name": "languages_22.json", "size_kb": 6.4, "offline_essential": true},
+    {"name": "crops_catalog.json", "size_kb": 18.2, "offline_essential": true},
+    {"name": "pests_and_pesticides.json", "size_kb": 9.8, "offline_essential": true},
+    {"name": "government_schemes.json", "size_kb": 7.5, "offline_essential": true},
+    {"name": "market_reference_prices.json", "size_kb": 4.2, "offline_essential": true},
+    {"name": "weather_advisories.json", "size_kb": 2.9, "offline_essential": true},
+    {"name": "export_fpo_guides.json", "size_kb": 4.1, "offline_essential": true}
+  ]
+}

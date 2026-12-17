@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appTitle": "FARPRENEUR",
+  "tagline": "One Farmer. One Business. A Stronger Farming Community.",
+  "navHome": "Home",
+  "navMyFarm": "My Farm",
+  "navMarketplace": "Marketplace",
+  "navCommunity": "Community",
+  "navAssistant": "Assistant",
+  "offlineModeBanner": "Offline Mode - Showing synchronized local data",
+  "standingCropTitle": "Standing Crop Contracts",
+  "doNotHarvestWarning": "Do NOT harvest sugarcane or perishable industrial crops without a confirmed buyer contract.",
+  "selectLanguageTitle": "Choose Your Language",
+  "tapMicToSpeak": "Tap Mic & Speak"
+}

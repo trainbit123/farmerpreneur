@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>FARPRENEUR</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- =================================================================== -->
+  <!-- SCREEN 1: APP-STYLE ROLE ENTRY & LOGIN GATE                         -->
+  <!-- =================================================================== -->
+  <section id="auth-gate" class="auth-gate">
+    <div class="auth-card-shell">
+      <div class="auth-top-bar">
+        <div class="app-logo-row">
+          <span class="app-logo-badge">🌾</span>
+          <div>
+            <h1 id="gate-app-title">FARPRENEUR</h1>
+            <p id="gate-tagline">One Farmer. One Business. A Stronger Farming Community.</p>
+          </div>
+        </div>
+        <div class="gate-lang-wrap row-gap wrap">
+          <div>
+            <label for="gate-lang-select" class="small-label">Website Language Mode (22 Languages)</label>
+            <select id="gate-lang-select" aria-label="Select regional language"></select>
+          </div>
+          <button type="button" id="gate-theme-btn" class="btn-outline" title="Switch Light / Dark Mode">🌙 Dark Mode</button>
+        </div>
+      </div>
+
+      <p class="gate-prompt">Who are you? Choose your portal to continue:</p>
+
+      <div class="role-grid" id="role-cards-grid">
+        <button type="button" class="role-card active" data-role="individual_farmer">
+          <img src="/static/images/crop_paddy.jpg" alt="Farmer">
+          <div>
+            <strong>🌾 Farmer</strong>
+            <span>Sell &amp; Buy crops, Weather, Seeds, Blogs, Private Communities, AI &amp; Govt Doctors</span>
+          </div>
+        </button>
+        <button type="button" class="role-card" data-role="consumer">
+          <img src="/static/images/marketplace_produce.jpg" alt="Consumer">
+          <div>
+            <strong>🛒 Consumer / Buyer</strong>
+            <span>Compare today &amp; old prices, see uploaded farmer produce, buy directly</span>
+          </div>
+        </button>
+        <button type="button" class="role-card" data-role="agricultural_expert">
+          <img src="/static/images/agri_doctor.svg" alt="Government Doctor">
+          <div>
+            <strong>🩺 Government Doctor</strong>
+            <span>Solve farmer crop photos, write Doctor Blogs, reply to farmer requests</span>
+          </div>
+        </button>
+        <button type="button" class="role-card" data-role="platform_admin">
+          <img src="/static/images/govt_schemes.svg" alt="Platform Administrator">
+          <div>
+            <strong>🛡️ Platform Administrator</strong>
+            <span>Monitor farmers, consumers, govt doctors, orders &amp; communities</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="auth-form-box">
+        <div class="auth-mode-switch">
+          <button type="button" id="gate-mode-login" class="btn-primary">Login</button>
+          <button type="button" id="gate-mode-register" class="btn-outline">New Registration</button>
+          <button type="button" id="gate-quick-enter" class="btn-amber">⚡ Quick Demo Enter</button>
+        </div>
+
+        <form id="gate-auth-form" class="gate-form">
+          <div id="register-only-fields" class="hidden">
+            <div class="two-input">
+              <div>
+                <label for="g-name">Full Name</label>
+                <input id="g-name" placeholder="Enter your full name">
+              </div>
+              <div>
+                <label for="g-email">Email</label>
+                <input id="g-email" type="email" placeholder="name@example.in">
+              </div>
+            </div>
+            <div class="two-input" id="farmer-aadhaar-row">
+              <div>
+                <label for="g-aadhaar">Aadhaar Number (12 digits)</label>
+                <input id="g-aadhaar" maxlength="14" placeholder="1234 5678 9012">
+              </div>
+              <div>
+                <label for="g-state">State (Controls Weather Districts)</label>
+                <select id="g-state"></select>
+              </div>
+            </div>
+            <div class="two-input">
+              <div>
+                <label for="g-district">District</label>
+                <select id="g-district"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-input">
+            <div>
+              <label for="g-phone">Phone Number</label>
+              <input id="g-phone" type="tel" value="9876543210" required>
+            </div>
+            <div>
+              <label for="g-password">Password / PIN</label>
+              <input id="g-password" type="password" value="Farpreneur@123" required>
+            </div>
+          </div>
+
+          <button type="submit" id="gate-submit-btn" class="btn-primary full-w">Login to Portal →</button>
+        </form>
+        <p id="gate-error-msg" class="status-note hidden"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SCREEN 2: ACTIVE INTERCONNECTED PORTAL APP SHELL                    -->
+  <!-- =================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="portal-sidebar" class="sidebar" aria-label="Portal Navigation">
+      <div class="sidebar-brand">
+        <span class="app-logo-badge">🌾</span>
+        <div>
+          <p id="ui-app-name" class="brand-name">FARPRENEUR</p>
+          <p id="ui-role-badge" class="brand-tag">Farmer Portal</p>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav-list" class="portal-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="logout-btn" class="btn-logout">🚪 Switch Portal / Logout</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <!-- Top App Bar: Mobile Drawer + Voice Search (22 Languages) + Language Selector -->
+      <header class="topbar">
+        <button type="button" id="mobile-menu-btn" class="menu-btn" aria-label="Menu">☰</button>
+        <form id="global-search-form" class="search-wrap" role="search">
+          <div class="yt-search-box">
+            <input id="global-search-input" type="search" placeholder="Search or tap mic in any of 22 Indian languages..." autocomplete="off">
+            <button type="button" class="yt-mic-inside" data-mic-target="global-search-input" data-mic-submit="global-search-form" title="Voice Search">🎤</button>
+          </div>
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+        <div class="topbar-controls">
+          <button type="button" id="global-theme-btn" class="btn-outline" title="Switch Light / Dark Mode">🌙</button>
+          <select id="global-lang-select" class="lang-select" aria-label="Change website language mode"></select>
+          <span id="user-pill" class="user-pill">User</span>
+        </div>
+      </header>
+
+      <!-- Live Voice Indicator Toast -->
+      <div id="voice-live-banner" class="voice-banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- Search Results Overlay -->
+      <section id="search-results-panel" class="search-panel hidden">
+        <div class="row-between">
+          <h2 id="search-panel-title">Search Results</h2>
+          <button type="button" id="close-search-btn" class="btn-outline">✕ Close</button>
+        </div>
+        <div id="search-results-body" class="card-grid"></div>
+      </section>
+
+      <main id="main-content" class="main-area">
+        <!-- =================== FARMER PORTAL VIEWS =================== -->
+        <section id="view-f-home" class="portal-view">
+          <div class="hero-card">
+            <img src="/static/images/crop_paddy.jpg" alt="Healthy green paddy field" class="hero-img">
+            <div class="hero-copy">
+              <span class="badge-green">Offline-Ready • 22 Languages Voice Search</span>
+              <h2 id="farmer-welcome-title">Welcome, Farmer!</h2>
+              <p>Consult AI Crop Doctor or Government Doctor, read Doctor Blogs, check your State's weather, browse Seeds Department, buy/sell produce, and chat in private invite-only communities.</p>
+              <div class="row-gap wrap">
+                <button type="button" class="btn-primary" data-view="f-ai-doctor">🤖 AI Crop Doctor</button>
+                <button type="button" class="btn-amber" data-view="f-govt-doctor">🩺 Govt Doctor</button>
+                <button type="button" class="btn-outline" data-view="f-blogs">📰 Doctor Blogs</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Farmer Sectors</h3>
+          <div class="visual-sector-grid">
+            <article class="visual-tile" data-view="f-weather">
+              <img src="/static/images/weather_advisory.svg" alt="Weather">
+              <div class="tile-body"><h4>🌦️ Weather Sector</h4><p>District weather filtered strictly by your logged-in State.</p></div>
+            </article>
+            <article class="visual-tile" data-view="f-static">
+              <img src="/static/images/seeds_guide.jpg" alt="Seeds">
+              <div class="tile-body"><h4>🌱 Seeds &amp; Static Info</h4><p>Separate offline guide: Seeds Department, Soil, Water &amp; Storage.</p></div>
+            </article>
+            <article class="visual-tile" data-view="f-sell">
+              <img src="/static/images/crop_sugarcane.jpg" alt="Sell Produce">
+              <div class="tile-body"><h4>🌾 Sell Produce</h4><p>List harvested produce &amp; compare Standing Sugarcane contracts.</p></div>
+            </article>
+            <article class="visual-tile" data-view="f-buy">
+              <img src="/static/images/marketplace_produce.jpg" alt="Buy from Farmers">
+              <div class="tile-body"><h4>🛒 Buy from Farmers</h4><p>Buy seeds/grains/produce uploaded by fellow farmers.</p></div>
+            </article>
+            <article class="visual-tile" data-view="f-community">
+              <img src="/static/images/farmer_community.svg" alt="Private Communities">
+              <div class="tile-body"><h4>💬 Private Communities</h4><p>Invite-link/code only WhatsApp chat &amp; helper bot.</p></div>
+            </article>
+            <article class="visual-tile" data-view="f-blogs">
+              <img src="/static/images/agri_doctor.svg" alt="Doctor Blogs">
+              <div class="tile-body"><h4>📰 Doctor Blogs &amp; Requests</h4><p>Read crop-growing blogs &amp; request extra advice from doctors.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- FARMER VIEW: AI CROP DOCTOR (SEPARATE) -->
+        <section id="view-f-ai-doctor" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/disease_leaf_blast.jpg" alt="Leaf comparison">
+            <div>
+              <h2>🤖 AI Crop Doctor (Instant Photo &amp; Voice Help)</h2>
+              <p>Upload a plant photo or speak your problem via Mic in any of 22 Indian languages for instant AI disease identification.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <form id="ai-doc-form" class="stack-form">
+                <label for="ai-crop">Crop</label>
+                <select id="ai-crop">
+                  <option value="paddy">Paddy / Rice</option>
+                  <option value="sugarcane">Sugarcane</option>
+                  <option value="cotton">Cotton</option>
+                  <option value="tomato">Tomato</option>
+                </select>
+                <label for="ai-symptoms">Speak or Type Plant Problem</label>
+                <div class="mic-input-row">
+                  <textarea id="ai-symptoms" rows="3" required>Yellowing leaves with brown spots</textarea>
+                  <button type="button" class="btn-mic" data-mic-target="ai-symptoms" title="Speak symptoms in any language">🎤</button>
+                </div>
+                <label for="ai-photo">Upload Plant Photo</label>
+                <input id="ai-photo" type="file" accept="image/*">
+                <img id="ai-photo-prev" class="photo-preview hidden" alt="Preview">
+                <button type="submit" class="btn-primary">Ask AI Crop Doctor</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>AI Doctor Instant Suggestion</h3>
+              <div id="ai-doc-reply" class="info-box">Upload a photo or speak symptoms to get instant AI guidance.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FARMER VIEW: GOVERNMENT AGRICULTURE DOCTOR (SEPARATE) -->
+        <section id="view-f-govt-doctor" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/agri_doctor.svg" alt="Government Doctor">
+            <div>
+              <h2>🩺 Government Agriculture Doctor</h2>
+              <p>Raise your crop issue with a photo directly to Government Agriculture Doctors for verified pesticides, fertilizers &amp; weather-matched seeds.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Raise Issue to Government Doctor</h3>
+              <form id="govt-doc-raise-form" class="stack-form">
+                <label for="gd-crop">Crop</label>
+                <select id="gd-crop">
+                  <option value="paddy">Paddy / Rice</option>
+                  <option value="sugarcane">Sugarcane</option>
+                  <option value="cotton">Cotton</option>
+                  <option value="tomato">Tomato</option>
+                </select>
+                <label for="gd-symptoms">Speak or Describe Your Problem</label>
+                <div class="mic-input-row">
+                  <textarea id="gd-symptoms" rows="3" required>Diamond brown spots spreading after rain</textarea>
+                  <button type="button" class="btn-mic" data-mic-target="gd-symptoms" title="Speak problem">🎤</button>
+                </div>
+                <label for="gd-photo">Attach Crop Photo</label>
+                <input id="gd-photo" type="file" accept="image/*">
+                <img id="gd-photo-prev" class="photo-preview hidden" alt="Preview">
+                <button type="submit" class="btn-amber">Send Issue to Govt Agriculture Doctor</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Solutions from Government Doctors</h3>
+              <div id="farmer-govt-solutions"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FARMER VIEW: DOCTOR BLOGS & REQUEST ADDITIONAL INFO -->
+        <section id="view-f-blogs" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/agri_doctor.svg" alt="Doctor Blogs">
+            <div>
+              <h2>📰 Doctor Blogs &amp; Request Crop Growing Info</h2>
+              <p>Read agricultural articles published by Government Doctors, or request extra crop-growing guidance.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="yt-search-box" style="flex:1">
+              <input id="blog-search-input" placeholder="Search doctor blogs or speak via mic...">
+              <button type="button" class="yt-mic-inside" data-mic-target="blog-search-input" data-mic-cb="loadFarmerBlogs" title="Voice Search Blogs">🎤</button>
+            </div>
+            <button type="button" id="search-blogs-btn" class="btn-primary">Search Blogs</button>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Doctor Published Blogs</h3>
+              <div id="farmer-blogs-list"></div>
+            </div>
+            <div class="card">
+              <h3>Request Additional Crop Info from Doctor</h3>
+              <form id="farmer-info-req-form" class="stack-form">
+                <label for="req-crop">Crop</label>
+                <input id="req-crop" value="paddy" required>
+                <label for="req-topic">What extra crop-growing help do you need?</label>
+                <div class="mic-input-row">
+                  <textarea id="req-topic" rows="2" placeholder="Ask about soil nutrients, spacing, or disease prevention..." required></textarea>
+                  <button type="button" class="btn-mic" data-mic-target="req-topic" title="Speak your request">🎤</button>
+                </div>
+                <button type="submit" class="btn-amber">Send Request to Doctors</button>
+              </form>
+              <h4 style="margin-top:14px">My Requests &amp; Doctor Replies</h4>
+              <div id="farmer-info-reqs-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FARMER VIEW: PRIVATE COMMUNITIES (INVITE LINK / CODE ONLY!) -->
+        <section id="view-f-community" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/farmer_community.svg" alt="Private Communities">
+            <div>
+              <h2>💬 Private Farmer Communities (Invite Link / Code Only)</h2>
+              <p>Groups you create are <strong>private</strong>—only people who receive your invite link or code can see and join them. Discuss past crops, pesticides, fertilizers &amp; ask the Helper Bot.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="row-between">
+                <h3>My Joined &amp; Created Groups</h3>
+                <button type="button" id="toggle-create-comm-btn" class="btn-primary">+ Create Group</button>
+              </div>
+
+              <form id="create-comm-form" class="stack-form hidden" style="margin:10px 0;padding:10px;background:#f9fbe7;border-radius:10px;">
+                <label for="cc-name">Private Community Name</label>
+                <input id="cc-name" placeholder="e.g. Tenali Canal Farmers Circle" required>
+                <label for="cc-focus">Based On</label>
+                <select id="cc-focus">
+                  <option value="farm_and_field">Farms &amp; Fields</option>
+                  <option value="weather_zone">Weather Conditions</option>
+                  <option value="government_schemes">Government Schemes</option>
+                  <option value="crop_fpo">Registered FPO</option>
+                </select>
+                <label for="cc-crops">Crops (comma separated)</label>
+                <input id="cc-crops" value="paddy, pulses">
+                <button type="submit" class="btn-primary">Create Private Group &amp; Get Link</button>
+              </form>
+
+              <div class="row-gap" style="margin:10px 0;">
+                <input id="join-code-input" placeholder="Paste Invite Link or Code (e.g. FP-...)" style="flex:1;min-height:40px;padding:6px;border-radius:8px;border:1px solid #b0bec5;">
+                <button type="button" id="join-by-code-btn" class="btn-outline">Join via Code/Link</button>
+              </div>
+
+              <div id="comm-list-box"></div>
+            </div>
+
+            <div class="card whatsapp-box">
+              <div class="wa-header">
+                <div>
+                  <strong id="wa-group-title">Select Your Community</strong>
+                  <p id="wa-share-bar" class="small-label" style="margin:0;color:#e8f5e9;"></p>
+                </div>
+                <button type="button" id="copy-share-link-btn" class="btn-amber hidden">🔗 Copy Invite Link</button>
+              </div>
+              <div id="wa-messages" class="wa-messages">
+                <p class="muted">Only members with your invite link/code can see this chat.</p>
+              </div>
+              <form id="wa-send-form" class="wa-input-row">
+                <input id="wa-input" placeholder="Speak or type crop/pesticide experience..." required>
+                <button type="button" class="btn-mic" data-mic-target="wa-input" title="Speak message in any language">🎤</button>
+                <button type="submit" class="btn-primary">Send</button>
+                <button type="button" id="wa-ask-bot-btn" class="btn-amber">🤖 Bot</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- FARMER VIEW: WEATHER ONLY (FILTERED BY FARMER'S STATE) -->
+        <section id="view-f-weather" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/weather_advisory.svg" alt="Weather">
+            <div>
+              <h2>🌦️ Weather Sector (<span id="weather-state-label">State</span> Districts Only)</h2>
+              <p>Shows only districts in your logged-in State with regional-language rain, wind &amp; spray alerts. (Seeds are in the separate Seeds &amp; Static Info section.)</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <label for="weather-district">District:</label>
+            <select id="weather-district"></select>
+            <button type="button" id="load-weather-btn" class="btn-primary">Check Weather</button>
+          </div>
+          <div id="weather-container" class="card-grid"></div>
+        </section>
+
+        <!-- FARMER VIEW: SEEDS & STATIC OFFLINE INFO (COMPLETELY SEPARATE FROM WEATHER) -->
+        <section id="view-f-static" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/seeds_guide.jpg" alt="Seeds">
+            <div>
+              <h2>🌱 Seeds Department &amp; Static Offline Information</h2>
+              <p>Separate offline department guides: Certified Seeds, Soil &amp; Fertilizer, Irrigation, Pest Safety, Storage, and Machinery.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="yt-search-box" style="flex:1">
+              <input id="static-search-input" placeholder="Search seeds or department guides via text or mic...">
+              <button type="button" class="yt-mic-inside" data-mic-target="static-search-input" data-mic-cb="filterStaticDept" title="Voice Search Seeds">🎤</button>
+            </div>
+          </div>
+          <div id="static-dept-tabs" class="dept-tabs"></div>
+          <div id="static-dept-content" class="card"></div>
+        </section>
+
+        <!-- FARMER VIEW: SELL PRODUCE -->
+        <section id="view-f-sell" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/crop_sugarcane.jpg" alt="Sell Produce">
+            <div>
+              <h2>🌾 Sell Harvest &amp; Standing Crop Contracts</h2>
+              <p class="warning-text" data-i18n="no_harvest_warning">Do NOT harvest standing sugarcane without a confirmed buyer contract.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h3>List My Harvested Crop</h3>
+              <form id="sell-harvest-form" class="stack-form">
+                <label for="sell-crop">Crop</label>
+                <input id="sell-crop" value="paddy" required>
+                <label for="sell-qty">Quantity (kg)</label>
+                <input id="sell-qty" type="number" value="400" min="1" required>
+                <label for="sell-grade">Quality Grade</label>
+                <select id="sell-grade"><option value="A+">Grade A+</option><option value="A" selected>Grade A</option><option value="B">Grade B</option></select>
+                <label for="sell-state">State</label>
+                <input id="sell-state" value="Andhra Pradesh" required>
+                <label for="sell-district">District</label>
+                <input id="sell-district" value="Guntur" required>
+                <div class="row-gap">
+                  <button type="button" id="calc-fair-price-btn" class="btn-outline">Check Fair Price</button>
+                  <button type="submit" class="btn-primary">Publish Listing</button>
+                </div>
+                <p id="fair-price-output" class="info-box"></p>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Standing Sugarcane Contracts (Net Payout Comparison)</h3>
+              <div id="standing-crops-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FARMER VIEW: BUY FROM OTHER FARMERS -->
+        <section id="view-f-buy" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/marketplace_produce.jpg" alt="Buy from other farmers">
+            <div>
+              <h2>🛒 Buy Produce from Other Farmers</h2>
+              <p>Purchase crops, grains, or produce directly from fellow farmers who uploaded listings.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="yt-search-box" style="flex:1">
+              <input id="farmer-buy-filter" placeholder="Search crop or speak via mic...">
+              <button type="button" class="yt-mic-inside" data-mic-target="farmer-buy-filter" data-mic-cb="loadFarmerBuyMarket" title="Voice Search Produce">🎤</button>
+            </div>
+            <button type="button" id="load-farmer-buy-btn" class="btn-primary">Search Produce</button>
+          </div>
+          <div id="farmer-buy-grid" class="card-grid"></div>
+        </section>
+
+        <!-- FARMER VIEW: GOVT SCHEMES -->
+        <section id="view-f-schemes" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/govt_schemes.svg" alt="Schemes">
+            <div><h2>🏛️ Government Schemes &amp; Subsidies</h2><p>Check eligibility and open official portals directly.</p></div>
+          </div>
+          <div class="toolbar">
+            <select id="scheme-state">
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="ALL">All India</option>
+            </select>
+            <select id="scheme-status">
+              <option value="owner">Land Owner</option>
+              <option value="tenant">Tenant Cultivator</option>
+            </select>
+            <button type="button" id="load-schemes-btn" class="btn-primary">Check Schemes</button>
+          </div>
+          <div id="schemes-container" class="card-grid"></div>
+        </section>
+
+        <!-- =================== CONSUMER PORTAL VIEWS =================== -->
+        <section id="view-c-market" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/marketplace_produce.jpg" alt="Buy fresh farm produce">
+            <div>
+              <h2>🛒 Farmer-Uploaded Produce Marketplace</h2>
+              <p>Shows only produce uploaded by farmers with <strong>Today's Price vs. Previous/Old Prices</strong> and exact seller details.</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="yt-search-box" style="flex:1">
+              <input id="consumer-crop-filter" placeholder="Search crop or speak via mic...">
+              <button type="button" class="yt-mic-inside" data-mic-target="consumer-crop-filter" data-mic-cb="loadConsumerFeed" title="Voice Search Market">🎤</button>
+            </div>
+            <button type="button" id="load-consumer-feed-btn" class="btn-primary">Refresh Market</button>
+          </div>
+          <div id="consumer-feed-grid" class="card-grid"></div>
+        </section>
+
+        <section id="view-c-orders" class="portal-view">
+          <div class="card">
+            <h2>📦 My Orders</h2>
+            <div id="consumer-orders-list"></div>
+          </div>
+        </section>
+
+        <!-- =================== GOVT AGRICULTURE DOCTOR PORTAL =================== -->
+        <section id="view-d-queue" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/agri_doctor.svg" alt="Government Doctor Portal">
+            <div>
+              <h2>🩺 Government Doctor — Farmer Disease Cases</h2>
+              <p>Review farmer crop photos &amp; symptoms, solve issues, and send back verified pesticides, fertilizers &amp; weather-based seed advice.</p>
+            </div>
+          </div>
+          <div id="govt-doctor-queue" class="card-grid"></div>
+        </section>
+
+        <!-- DOCTOR PORTAL: SEPARATE BLOG & FARMER INFO REQUESTS SECTION -->
+        <section id="view-d-blogs" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/seeds_guide.jpg" alt="Doctor Blogs">
+            <div>
+              <h2>📰 Doctor Blog &amp; Farmer Information Requests</h2>
+              <p>Write educational crop-growing blogs for farmers AND answer farmers' additional information requests.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Publish New Doctor Blog</h3>
+              <form id="doc-create-blog-form" class="stack-form">
+                <label for="db-title">Blog Title</label>
+                <div class="mic-input-row">
+                  <input id="db-title" placeholder="e.g. Kharif Paddy Root & Leaf Health Guide" required>
+                  <button type="button" class="btn-mic" data-mic-target="db-title" title="Speak title">🎤</button>
+                </div>
+                <label for="db-cat">Category</label>
+                <select id="db-cat">
+                  <option value="crop_growth">Crop Growth Guide</option>
+                  <option value="disease_alert">Disease Alert</option>
+                  <option value="fertilizer_guide">Fertilizer Guide</option>
+                  <option value="seed_guide">Seed Guide</option>
+                </select>
+                <label for="db-crop">Crop</label>
+                <input id="db-crop" value="paddy" required>
+                <label for="db-summary">Short Summary</label>
+                <input id="db-summary" placeholder="Key takeaway for farmers..." required>
+                <label for="db-content">Full Article Guidance</label>
+                <div class="mic-input-row">
+                  <textarea id="db-content" rows="4" placeholder="Write practical step-by-step advice..." required></textarea>
+                  <button type="button" class="btn-mic" data-mic-target="db-content" title="Speak article">🎤</button>
+                </div>
+                <button type="submit" class="btn-primary">Publish Blog to Farmers</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Farmer Requests for Additional Info</h3>
+              <div id="doc-info-requests-queue"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================== PLATFORM ADMINISTRATOR PORTAL =================== -->
+        <section id="view-a-monitor" class="portal-view">
+          <div class="sector-banner">
+            <img src="/static/images/govt_schemes.svg" alt="Platform Admin">
+            <div>
+              <h2>🛡️ Platform Administrator — Ecosystem Oversight</h2>
+              <p>See everything Farmers, Consumers, Government Doctors, and Communities are doing across the platform in real time.</p>
+            </div>
+          </div>
+          <div id="admin-live-dashboard"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav hidden" aria-label="Bottom Navigation"></nav>
+
+  <!-- YouTube-Style Voice Search Modal (Supports All 22 Languages) -->
+  <div id="yt-voice-modal" class="yt-modal hidden" role="dialog" aria-modal="true" aria-labelledby="yt-voice-title">
+    <div class="yt-modal-card">
+      <button type="button" id="yt-voice-close" class="yt-close-btn" aria-label="Close voice search">✕</button>
+      <p id="yt-voice-title" class="yt-voice-status">Listening... Speak now</p>
+      <div class="yt-mic-circle-wrap">
+        <div id="yt-mic-pulse" class="yt-mic-pulse">🎤</div>
+      </div>
+      <p id="yt-voice-transcript" class="yt-transcript">Waiting for your voice...</p>
+      <div id="yt-fallback-box" class="hidden" style="margin-top:10px;">
+        <input id="yt-fallback-input" placeholder="Type or speak here..." style="width:100%;min-height:42px;padding:8px;border-radius:8px;border:1px solid #b0bec5;">
+        <button type="button" id="yt-fallback-go" class="btn-primary" style="margin-top:8px;width:100%;">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FARPRENEUR Admin Dashboard | Governance &amp; Verification</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">FP</span>
+      <div>
+        <p class="brand-title">FARPRENEUR Governance Console</p>
+        <p class="brand-subtitle">Buyer Verification • FPO Oversight • Disputes • Audit Logs</p>
+      </div>
+    </div>
+    <nav aria-label="Admin sections">
+      <ul class="nav-list">
+        <li><a href="#overview-section">Overview</a></li>
+        <li><a href="#buyers-section">Buyer Verification</a></li>
+        <li><a href="#disputes-section">Contract Disputes</a></li>
+        <li><a href="#audit-section">Audit Logs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h1 id="dashboard-heading" tabindex="-1">Platform Administration</h1>
+
+    <section aria-labelledby="auth-heading" class="card">
+      <h2 id="auth-heading">Administrator Sign-In</h2>
+      <form id="login-form" class="auth-form">
+        <div class="field">
+          <label for="admin-phone">Admin Phone</label>
+          <input id="admin-phone" name="phone" type="tel" value="9000000001" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" value="Farpreneur@123" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary">Sign In &amp; Load Data</button>
+      </form>
+      <p id="status-live" class="status-banner" role="status" aria-live="polite">
+        Sign in with a platform administrator account to manage verifications and audit logs.
+      </p>
+    </section>
+
+    <section id="overview-section" aria-labelledby="overview-heading" class="card">
+      <h2 id="overview-heading">Ecosystem Overview</h2>
+      <div id="metrics-grid" class="metrics-grid">
+        <div class="metric"><span class="metric-label">Farmers</span><strong id="m-farmers">--</strong></div>
+        <div class="metric"><span class="metric-label">Buyers</span><strong id="m-buyers">--</strong></div>
+        <div class="metric"><span class="metric-label">Pending Verifications</span><strong id="m-pending">--</strong></div>
+        <div class="metric"><span class="metric-label">Registered FPOs</span><strong id="m-fpos">--</strong></div>
+        <div class="metric"><span class="metric-label">Standing Crop Listings</span><strong id="m-standing">--</strong></div>
+        <div class="metric"><span class="metric-label">Disputed Contracts</span><strong id="m-disputes">--</strong></div>
+      </div>
+    </section>
+
+    <section id="buyers-section" aria-labelledby="buyers-heading" class="card">
+      <h2 id="buyers-heading">Buyer Verification Queue</h2>
+      <div tabindex="0" role="region" aria-labelledby="buyers-table-caption" class="table-wrapper">
+        <table class="responsive-table" data-columns="buyer">
+          <caption id="buyers-table-caption">Registered agricultural buyers, sugar mills, and processors</caption>
+          <thead>
+            <tr>
+              <th scope="col">Business / Buyer</th>
+              <th scope="col">Type</th>
+              <th scope="col">Location</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="buyers-tbody">
+            <tr><td colspan="5">Sign in to view buyer verification records.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="disputes-section" aria-labelledby="disputes-heading" class="card">
+      <h2 id="disputes-heading">Standing Crop Contract Disputes</h2>
+      <div tabindex="0" role="region" aria-labelledby="disputes-table-caption" class="table-wrapper">
+        <table class="responsive-table" data-columns="disputes">
+          <caption id="disputes-table-caption">Disputed or cancelled standing crop procurement contracts</caption>
+          <thead>
+            <tr>
+              <th scope="col">Contract ID</th>
+              <th scope="col">Status</th>
+              <th scope="col">Reason</th>
+              <th scope="col">Updated</th>
+            </tr>
+          </thead>
+          <tbody id="disputes-tbody">
+            <tr><td colspan="4">Sign in to view contract disputes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="audit-section" aria-labelledby="audit-heading" class="card">
+      <h2 id="audit-heading">Security &amp; Compliance Audit Logs</h2>
+      <div tabindex="0" role="region" aria-labelledby="audit-table-caption" class="table-wrapper">
+        <table class="responsive-table" data-columns="audit">
+          <caption id="audit-table-caption">Recent platform security and governance actions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Action</th>
+              <th scope="col">Target Entity</th>
+              <th scope="col">Actor ID</th>
+              <th scope="col">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody">
+            <tr><td colspan="4">Sign in to inspect audit logs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FARPRENEUR Platform Administration • Role-Based Access Control Enforced</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

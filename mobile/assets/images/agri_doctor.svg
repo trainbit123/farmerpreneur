@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="FARPRENEUR agricultural doctor and digital ecosystem illustration">
+  <rect width="640" height="360" rx="24" fill="#f1f8e9"/>
+  <circle cx="520" cy="80" r="46" fill="#ffd54f"/>
+  <path d="M0 280 Q200 230 420 270 T640 255 L640 360 L0 360 Z" fill="#2e7d32"/>
+  <rect x="75" y="75" width="230" height="190" rx="18" fill="#ffffff" stroke="#1b5e20" stroke-width="5"/>
+  <rect x="172" y="102" width="36" height="90" rx="6" fill="#d32f2f"/>
+  <rect x="145" y="129" width="90" height="36" rx="6" fill="#d32f2f"/>
+  <text x="190" y="232" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#1b5e20">GOVT AGRI DOCTORS</text>
+  <rect x="345" y="110" width="220" height="140" rx="18" fill="#ffffff" stroke="#ef6c00" stroke-width="5"/>
+  <text x="455" y="168" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" fill="#e65100">GEMINI VISION</text>
+  <text x="455" y="200" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#37474f">Photo + Pesticide Help</text>
+</svg>

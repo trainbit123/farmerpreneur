@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Weather advisory illustration showing sun, rain cloud, and spray warning">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3f2fd"/>
+      <stop offset="100%" stop-color="#bbdefb"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#sky)"/>
+  <circle cx="140" cy="105" r="52" fill="#ffb300"/>
+  <path d="M220 145c0-32 26-58 58-58 24 0 45 14 54 35 7-4 16-6 25-6 31 0 56 24 56 54 0 29-24 52-55 52H228c-29 0-52-22-52-50 0-24 18-45 44-49z" fill="#ffffff" stroke="#64b5f6" stroke-width="5"/>
+  <g stroke="#1976d2" stroke-width="6" stroke-linecap="round">
+    <line x1="230" y1="242" x2="218" y2="275"/><line x1="275" y1="242" x2="263" y2="275"/>
+    <line x1="320" y1="242" x2="308" y2="275"/><line x1="365" y1="242" x2="353" y2="275"/>
+  </g>
+  <rect x="0" y="295" width="640" height="65" fill="#2e7d32"/>
+  <path d="M0 295 Q160 272 320 295 T640 295 L640 360 L0 360 Z" fill="#43a047"/>
+  <circle cx="520" cy="145" r="54" fill="#fff3cd" stroke="#e65100" stroke-width="6"/>
+  <text x="520" y="138" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#bf360c">NO SPRAY</text>
+  <text x="520" y="162" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#bf360c">IN RAIN</text>
+</svg>
