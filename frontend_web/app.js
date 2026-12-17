@@ -566,31 +566,80 @@ wirePhotoInput('gd-photo', 'gd-photo-prev', 'gdPhotoB64', 'gdPhotoName');
 document.getElementById('ai-doc-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const box = document.getElementById('ai-doc-reply');
-  box.textContent = 'Analyzing plant symptoms & photo...';
-  const res = await apiFetch('/api/v1/intelligence/crop-doctor/consult', {
-    method: 'POST',
-    body: JSON.stringify({
-      crop_slug: document.getElementById('ai-crop').value,
-      symptoms: document.getElementById('ai-symptoms').value,
-      language: app.lang,
-      consultation_channel: 'ai_doctor',
-      photo_base64: app.aiPhotoB64,
-      photo_filename: app.aiPhotoName,
-    }),
-  });
-  const d = res.ai_diagnosis || {};
-  const pests = (d.registered_pesticide_references || []).map((p) => `${p.product_name} (PHI ${p.pre_harvest_interval_days}d)`).join(', ');
-  box.innerHTML = `
-    <strong>Probable Issue:</strong> ${esc(d.possible_issue)}<br>
-    <strong>Immediate Safe Actions:</strong> ${esc((d.immediate_safe_actions || []).join('; '))}<br>
-    <strong>Verified Pesticides:</strong> ${esc(pests || 'Follow IPM measures first')}
-  `;
+  const symptomsVal = document.getElementById('ai-symptoms').value.trim();
+  if (!symptomsVal && !app.aiPhotoB64) {
+    box.innerHTML = `<div style="border:2px solid #dc2626;background:#fef2f2;color:#991b1b;padding:12px;border-radius:10px;">Please upload a crop/plant/leaf photo or describe your plant problem first.</div>`;
+    return;
+  }
+  box.textContent = 'Inspecting uploaded image pixels & querying live agricultural sources...';
+  try {
+    const res = await apiFetch('/api/v1/intelligence/crop-doctor/consult', {
+      method: 'POST',
+      body: JSON.stringify({
+        crop_slug: document.getElementById('ai-crop').value,
+        symptoms: symptomsVal,
+        language: app.lang,
+        consultation_channel: 'ai_doctor',
+        photo_base64: app.aiPhotoB64,
+        photo_filename: app.aiPhotoName,
+      }),
+    });
+
+    if (res.rejected) {
+      const localMsg = res.localized_error_message && res.localized_error_message !== res.error_message
+        ? `<p style="margin-top:6px;"><strong>Translated:</strong> ${esc(res.localized_error_message)}</p>`
+        : '';
+      box.innerHTML = `
+        <div style="border:2px solid #dc2626;background:#fef2f2;color:#991b1b;padding:14px;border-radius:12px;">
+          <h4 style="margin:0 0 6px 0;color:#b91c1c;">⚠️ Irrelevant / Wrong Content Rejected</h4>
+          <p style="margin:0;font-weight:700;">${esc(res.error_message)}</p>
+          ${localMsg}
+          <p style="margin:8px 0 0 0;font-size:0.9rem;color:#7f1d1d;">
+            <strong>Detected Input:</strong> ${esc(res.detected_object || 'Non-agricultural content')}
+            (${esc(res.vision_provider || 'Relevance Guard')})
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    const d = res.ai_diagnosis || {};
+    const v = d.vision_analysis || {};
+    const m = v.metrics || {};
+    const metricsHtml = v.metrics
+      ? `<p style="margin:6px 0;font-size:0.9rem;color:#14532d;background:#ecfdf5;padding:8px;border-radius:8px;">
+          <strong>Visual Pixel Scan:</strong> Healthy Green ${esc(String(m.healthy_green_pct ?? 0))}% | Yellow/Chlorosis ${esc(String(m.yellow_chlorosis_pct ?? 0))}% | Brown/Necrotic Damage ${esc(String(m.brown_necrosis_pct ?? 0))}%
+        </p>`
+      : '';
+    const pests = (d.registered_pesticide_references || []).map((p) => `${p.product_name} (PHI ${p.pre_harvest_interval_days}d)`).join(', ');
+    const refs = (d.live_references || [])
+      .map((r) => `<li>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>` : esc(r.title)} (${esc(r.source || 'OpenAlex')}${r.year ? `, ${esc(String(r.year))}` : ''})</li>`)
+      .join('');
+    const refsHtml = refs ? `<div style="margin-top:8px;"><strong>Live Agricultural Literature References:</strong><ul style="margin:4px 0 0 18px;">${refs}</ul></div>` : '';
+    const narrativeHtml = d.ai_narrative ? `<p style="margin:6px 0;"><strong>AI Scientist Advisory:</strong> ${esc(d.ai_narrative)}</p>` : '';
+    const localizedHtml = d.localized_summary ? `<p style="margin:6px 0;background:#f0fdf4;padding:8px;border-radius:8px;"><strong>Regional Summary:</strong> ${esc(d.localized_summary)}</p>` : '';
+
+    box.innerHTML = `
+      <p style="margin:0 0 6px 0;"><span class="badge-green">${esc(d.ai_provider || 'Dynamic Vision + ICAR')}</span></p>
+      <p style="margin:4px 0;"><strong>Detected Subject:</strong> ${esc(v.detected_object || res.crop_slug)}</p>
+      ${metricsHtml}
+      <p style="margin:4px 0;"><strong>Probable Issue:</strong> ${esc(d.possible_issue)}</p>
+      <p style="margin:4px 0;"><strong>Observed Symptoms:</strong> ${esc((d.visual_symptoms || []).join('; '))}</p>
+      <p style="margin:4px 0;"><strong>Immediate Safe Actions:</strong> ${esc((d.immediate_safe_actions || []).join('; '))}</p>
+      <p style="margin:4px 0;"><strong>Verified Pesticides:</strong> ${esc(pests || 'No chemical spray needed / Follow IPM first')}</p>
+      ${narrativeHtml}
+      ${localizedHtml}
+      ${refsHtml}
+    `;
+  } catch (err) {
+    box.innerHTML = `<div style="border:2px solid #dc2626;background:#fef2f2;color:#991b1b;padding:12px;border-radius:10px;">Error: ${esc(err.message || 'Unable to analyze input')}</div>`;
+  }
 });
 
 document.getElementById('govt-doc-raise-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const fp = app.user?.farmer_profile;
-  await apiFetch('/api/v1/intelligence/crop-doctor/consult', {
+  const res = await apiFetch('/api/v1/intelligence/crop-doctor/consult', {
     method: 'POST',
     body: JSON.stringify({
       crop_slug: document.getElementById('gd-crop').value,
@@ -603,6 +652,10 @@ document.getElementById('govt-doc-raise-form').addEventListener('submit', async 
       photo_filename: app.gdPhotoName,
     }),
   });
+  if (res.rejected) {
+    alert(res.error_message || 'Only agriculture-related crop photos/questions can be raised.');
+    return;
+  }
   loadFarmerGovtSolutions();
 });
 

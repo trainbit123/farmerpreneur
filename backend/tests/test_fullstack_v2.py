@@ -337,3 +337,135 @@ def test_full_portal_batch_translation_endpoint(client):
         b = client.get(f"/api/v1/sync/i18n/bundle?lang={code}").json()
         assert b["phrases"].get("Farmer", "Farmer") != "Farmer"
         assert b["phrases"].get("Weather", "Weather") != "Weather"
+
+
+def _png_b64(img) -> str:
+    import io
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def test_ai_crop_doctor_dynamic_vision_and_irrelevant_rejection(client):
+    from PIL import Image, ImageDraw
+    import random
+
+    farmer_token = login_token(client, "9876543210")
+
+    # 1. Code / JavaScript screenshot -> MUST be rejected with exact warning
+    code_img = Image.new("RGB", (180, 140), (30, 30, 30))
+    draw = ImageDraw.Draw(code_img)
+    for y in range(12, 125, 10):
+        draw.rectangle([14, y, 60 + (y % 40), y + 2], fill=(210, 210, 210))
+        draw.rectangle([72, y, 135, y + 2], fill=(120, 190, 240))
+    code_res = client.post(
+        "/api/v1/intelligence/crop-doctor/consult",
+        headers={"Authorization": f"Bearer {farmer_token}"},
+        json={
+            "crop_slug": "paddy",
+            "symptoms": "",
+            "consultation_channel": "ai_doctor",
+            "photo_base64": _png_b64(code_img),
+            "photo_filename": "upload_1.png",
+        },
+    )
+    assert code_res.status_code == 200
+    assert code_res.json()["rejected"] is True
+    assert "The content you have given to me is very wrong" in code_res.json()["error_message"]
+
+    # 2. Non-plant plush/teddy bear style studio image -> MUST be rejected
+    toy_img = Image.new("RGB", (180, 140), (250, 248, 245))
+    draw_toy = ImageDraw.Draw(toy_img)
+    draw_toy.ellipse([50, 35, 130, 115], fill=(180, 125, 85))
+    draw_toy.ellipse([42, 24, 70, 52], fill=(165, 110, 72))
+    draw_toy.ellipse([110, 24, 138, 52], fill=(165, 110, 72))
+    toy_res = client.post(
+        "/api/v1/intelligence/crop-doctor/consult",
+        headers={"Authorization": f"Bearer {farmer_token}"},
+        json={
+            "crop_slug": "paddy",
+            "symptoms": "",
+            "consultation_channel": "ai_doctor",
+            "photo_base64": _png_b64(toy_img),
+            "photo_filename": "teddy_sample.png",
+        },
+    )
+    assert toy_res.status_code == 200
+    assert toy_res.json()["rejected"] is True
+    assert "The content you have given to me is very wrong" in toy_res.json()["error_message"]
+
+    # Also check teddy pixels WITHOUT teddy filename hint -> pixel classifier still rejects
+    toy_res_unnamed = client.post(
+        "/api/v1/intelligence/crop-doctor/consult",
+        headers={"Authorization": f"Bearer {farmer_token}"},
+        json={
+            "crop_slug": "paddy",
+            "symptoms": "",
+            "consultation_channel": "ai_doctor",
+            "photo_base64": _png_b64(toy_img),
+            "photo_filename": "img_999.png",
+        },
+    )
+    assert toy_res_unnamed.status_code == 200
+    assert toy_res_unnamed.json()["rejected"] is True
+
+    # 3. Irrelevant text query without photo -> rejected
+    bad_text = client.post(
+        "/api/v1/intelligence/crop-doctor/consult",
+        headers={"Authorization": f"Bearer {farmer_token}"},
+        json={
+            "crop_slug": "paddy",
+            "symptoms": "write javascript react component code",
+            "consultation_channel": "ai_doctor",
+        },
+    )
+    assert bad_text.status_code == 200
+    assert bad_text.json()["rejected"] is True
+
+    # 4. Healthy green leaf -> accepted dynamically as Healthy (not hardcoded Rice Blast)
+    rng = random.Random(42)
+    healthy_img = Image.new("RGB", (180, 140), (45, 130, 48))
+    px_h = healthy_img.load()
+    for y in range(140):
+        for x in range(180):
+            px_h[x, y] = (38 + rng.randint(0, 22), 115 + rng.randint(0, 35), 40 + rng.randint(0, 18))
+    healthy_res = client.post(
+        "/api/v1/intelligence/crop-doctor/consult",
+        headers={"Authorization": f"Bearer {farmer_token}"},
+        json={
+            "crop_slug": "paddy",
+            "symptoms": "",
+            "consultation_channel": "ai_doctor",
+            "photo_base64": _png_b64(healthy_img),
+            "photo_filename": "field_photo.png",
+        },
+    )
+    assert healthy_res.status_code == 200
+    hdata = healthy_res.json()
+    assert hdata["rejected"] is False
+    assert "Healthy" in hdata["ai_diagnosis"]["possible_issue"]
+
+    # 5. Damaged leaf with brown necrotic spots + yellow halo -> accepted & diagnosed dynamically
+    dmg_img = healthy_img.copy()
+    draw_dmg = ImageDraw.Draw(dmg_img)
+    draw_dmg.ellipse([25, 25, 85, 85], fill=(210, 185, 45))
+    draw_dmg.ellipse([38, 38, 74, 74], fill=(108, 58, 22))
+    draw_dmg.ellipse([95, 55, 155, 115], fill=(215, 190, 48))
+    draw_dmg.ellipse([108, 68, 145, 105], fill=(112, 62, 24))
+    dmg_res = client.post(
+        "/api/v1/intelligence/crop-doctor/consult",
+        headers={"Authorization": f"Bearer {farmer_token}"},
+        json={
+            "crop_slug": "tomato",
+            "symptoms": "",
+            "consultation_channel": "ai_doctor",
+            "photo_base64": _png_b64(dmg_img),
+            "photo_filename": "crop_photo.png",
+        },
+    )
+    assert dmg_res.status_code == 200
+    ddata = dmg_res.json()
+    assert ddata["rejected"] is False
+    assert ddata["ai_diagnosis"]["vision_analysis"]["metrics"]["brown_necrosis_pct"] > 5.0
+    assert any("Measured image foliage signals" in s for s in ddata["ai_diagnosis"]["visual_symptoms"])

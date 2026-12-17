@@ -155,17 +155,114 @@ def submit_crop_doctor_consultation(
     Farmer consults either AI Crop Doctor, Government Agriculture Doctor, or both.
     Saves uploaded crop photo and routes Govt Doctor tickets with full crop/district context.
     """
+    from app.services.providers_gateway import (
+        analyze_crop_image_multimodal,
+        decode_photo_base64,
+        fetch_live_agri_references,
+    )
+
+    clean_symptoms = (symptoms or "").strip()
+    if not photo_base64 and len(clean_symptoms) < 2:
+        err_msg = "Please upload a crop/plant photo or describe plant symptoms (minimum 2 characters)."
+        return {
+            "rejected": True,
+            "is_relevant_agriculture": False,
+            "error_message": err_msg,
+            "localized_error_message": err_msg,
+            "detected_object": "Empty submission",
+            "vision_provider": "Input Guard",
+        }
+
+    photo_bytes, mime_type = decode_photo_base64(photo_base64)
+    vision = analyze_crop_image_multimodal(
+        photo_bytes=photo_bytes,
+        filename=photo_filename,
+        mime_type=mime_type,
+        crop_slug=crop_slug,
+        symptoms=clean_symptoms,
+    )
+
+    if not vision.get("is_agriculture_related"):
+        rejection_msg = (
+            "The content you have given to me is very wrong. This is irrelevant — "
+            "AI Crop Doctor only accepts agriculture-related crop, plant, leaf, tree, or farming photos and questions."
+        )
+        localized_err = rejection_msg
+        if language != "en":
+            localized_err = translate_community_message(db, rejection_msg, "en", language)["translated_text"]
+        return {
+            "rejected": True,
+            "is_relevant_agriculture": False,
+            "error_message": rejection_msg,
+            "localized_error_message": localized_err,
+            "detected_object": vision.get("detected_object", "Non-agricultural content"),
+            "vision_provider": vision.get("vision_provider", "Relevance Guard"),
+            "visual_metrics": vision.get("metrics"),
+        }
+
     photo_url = save_uploaded_photo(photo_base64, photo_filename)
-    diag = identify_crop_disease(db, image_hint=photo_filename or "uploaded plant photo", crop=crop_slug, symptoms=symptoms)
+
+    cond_to_symptoms = {
+        "necrotic_blight_damage": "brown spots necrotic lesions leaf blight damage",
+        "chlorosis_yellowing": "yellowing leaves chlorosis mosaic nutrient stress",
+        "powdery_mildew_patches": "white powdery mildew patches fungus",
+        "healthy_or_mild_stress": "green foliage inspection",
+    }
+    effective_symptoms = clean_symptoms or (
+        f"{vision.get('probable_issue', '')} {' '.join(vision.get('visual_symptoms', []))}".strip()
+        or cond_to_symptoms.get(vision.get("visual_condition", ""), "leaf symptom inspection")
+    )
+    resolved_crop = (vision.get("detected_crop") or crop_slug or "general").strip()
+    if resolved_crop.lower() in {"unknown", "none", ""}:
+        resolved_crop = crop_slug
+
+    diag = identify_crop_disease(
+        db,
+        image_hint=photo_filename or vision.get("detected_object") or "uploaded plant photo",
+        crop=resolved_crop,
+        symptoms=effective_symptoms,
+    )
+
+    # Apply dynamic multimodal findings over static baseline
+    if vision.get("probable_issue"):
+        diag["possible_issue"] = vision["probable_issue"]
+        if vision.get("visual_symptoms"):
+            diag["visual_symptoms"] = vision["visual_symptoms"]
+        if vision.get("immediate_safe_actions"):
+            diag["immediate_safe_actions"] = vision["immediate_safe_actions"]
+    elif vision.get("visual_condition") == "healthy_or_mild_stress" and not clean_symptoms:
+        m = vision.get("metrics") or {}
+        diag["possible_issue"] = f"Mostly Healthy {resolved_crop.title()} Foliage (No Major Disease Seen)"
+        diag["visual_symptoms"] = [
+            f"Visual green canopy coverage: {m.get('healthy_green_pct', 0)}% healthy green, {m.get('brown_necrosis_pct', 0)}% brown spots.",
+            "No severe blight or spreading lesions detected in the uploaded image pixels.",
+        ]
+        diag["immediate_safe_actions"] = [
+            "No chemical pesticide spray is needed right now.",
+            "Continue routine monitoring every 3-4 days and balanced irrigation.",
+        ]
+    elif vision.get("metrics"):
+        m = vision["metrics"]
+        diag["visual_symptoms"] = [
+            f"Measured image foliage signals: Green {m.get('healthy_green_pct', 0)}%, Yellow/Chlorosis {m.get('yellow_chlorosis_pct', 0)}%, Brown/Necrotic spots {m.get('brown_necrosis_pct', 0)}%.",
+            *diag.get("visual_symptoms", []),
+        ]
+
+    live_refs = fetch_live_agri_references(diag.get("possible_issue", effective_symptoms), crop=resolved_crop)
+    diag["live_references"] = live_refs
+    diag["vision_analysis"] = vision
+    diag["rejected"] = False
+    diag["is_relevant_agriculture"] = True
 
     ai_text, ai_provider = generate_ai_response_with_fallback(
-        f"Crop: {crop_slug}. Symptoms: {symptoms}. Location: {district}, {state}. "
+        f"Crop: {resolved_crop}. Detected visual subject: {vision.get('detected_object')}. "
+        f"Symptoms: {effective_symptoms}. Location: {district}, {state}. "
         f"Matched ICAR reference: {diag.get('possible_issue')}. Give brief, safe IPM & CIBRC-compliant guidance.",
         system_instruction="Never invent pesticide dosages. Advise IPM first and confirm with KVK/Agriculture Doctor.",
     )
     if ai_text:
         diag["ai_narrative"] = ai_text
-    diag["ai_provider"] = ai_provider
+    diag["ai_provider"] = f"{vision.get('vision_provider', 'Vision')} + {ai_provider}"
 
     if language != "en":
         summary_msg = f"{diag.get('possible_issue')}: {'; '.join(diag.get('immediate_safe_actions', [])[:2])}"
@@ -177,8 +274,8 @@ def submit_crop_doctor_consultation(
         farmer_name=farmer_name,
         state=state,
         district=district,
-        crop_slug=crop_slug,
-        symptoms=symptoms,
+        crop_slug=resolved_crop,
+        symptoms=effective_symptoms,
         language=language,
         photo_url=photo_url,
         ai_diagnosis=diag,
@@ -193,13 +290,16 @@ def submit_crop_doctor_consultation(
             Notification(
                 user_id=farmer_user_id,
                 category="crop_doctor",
-                title=f"Issue raised to Government Agriculture Doctor ({crop_slug})",
+                title=f"Issue raised to Government Agriculture Doctor ({resolved_crop})",
                 body="Your crop photo & symptoms have been sent to the Government Agriculture Doctor for solution, fertilizer & seed advice.",
             )
         )
     db.commit()
     db.refresh(consultation)
-    return serialize_consultation(consultation)
+    out = serialize_consultation(consultation)
+    out["rejected"] = False
+    out["is_relevant_agriculture"] = True
+    return out
 
 
 def doctor_respond_consultation(

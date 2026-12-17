@@ -203,8 +203,8 @@ class CropDoctorRequest(BaseModel):
 
 
 class CropDoctorConsultRequest(BaseModel):
-    crop_slug: str
-    symptoms: str = Field(min_length=2)
+    crop_slug: str = "general"
+    symptoms: str = Field(default="")
     language: str = "en"
     state: str = "Andhra Pradesh"
     district: str = "Guntur"
